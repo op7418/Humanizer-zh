@@ -197,13 +197,13 @@ ln -s ~/.agents/skills/humanizer-zh ~/.hermes/skills/humanizer-zh
 - 編修檔案時，預設保留程式碼、指令、路徑、連結目標、YAML、資料、標題和錨點。
 - 預設只交付最終稿，不附中間草稿、命中清單或自評分數。
 
-37 項檢查的條件列在 [SKILL.md](SKILL.md)，改寫前後與應保留的範例在 [references/patterns.md](references/patterns.md)。第 1–31 項沿用上游的 A–F 分類；第 32–39 項（G 組，其中 34、36 已撤回，只保留編號）來自 [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 的語料實測（629 篇、約 283 萬字），並依其 270 對同題文章的配對複測修正，例如提示語冒號（3.8 倍，複測方向相同）、相鄰句結構雷同（2.0 倍，複測 1.6 倍）。
+38 項檢查的條件列在 [SKILL.md](SKILL.md)，改寫前後與應保留的範例在 [references/patterns.md](references/patterns.md)。第 1–31 項沿用上游的 A–F 分類；第 32–39 項（G 組，其中 34、36 已撤回，只保留編號）來自 [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 的語料實測（629 篇、約 283 萬字），並依其 270 對同題文章的配對複測修正，例如提示語冒號（3.8 倍，複測方向相同）、相鄰句結構雷同（2.0 倍，複測 1.6 倍）。第 40 項（H 組）參考 blader/humanizer v5.0.2：回覆時不重講對方已知的背景。
 
 同一份實測也顯示，比喻、正文問句、句內排比、正文裡的「首先……其次」和小標題編號，人類用得不比 AI 少，有些還更多。`SKILL.md` 把這些列為「實測不構成修改理由」，免得越改越不像人寫的。
 
 ## 驗證
 
-[測試說明](tests/README.md)包含 33 個短文案例（其中 7 個是繁體、8 個針對 G 組）、一個 Markdown 檔案範例、結構檢查腳本，以及台灣繁體用語檢查腳本：
+[測試說明](tests/README.md)包含 39 個短文案例（其中 7 個是繁體、8 個針對 G 組、6 個針對 blader v5 規則）、一個 Markdown 檔案範例、結構檢查腳本，以及台灣繁體用語檢查腳本：
 
 ```bash
 python3 tests/check_zh_tw.py 改寫後的檔案.md
@@ -213,7 +213,7 @@ python3 tests/check_zh_tw.py 改寫後的檔案.md
 
 ## 來源與授權
 
-- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原始專案，以及 A–E 分類、聲音校準、檔案模式的來源。
+- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原始專案，以及 A–E 分類、聲音校準、檔案模式的來源。另選用 [v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md) 的五項規則，不採用其「可補充原文沒有的事實」。
 - [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)：本專案的上游中文版本，包含 [PR #39](https://github.com/op7418/Humanizer-zh/pull/39) 的結構與中文檢查項目。
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)：簡潔表達與編修檢查的參考來源。
 - [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)：G 組檢查、「實測不構成修改理由」與倍數資料的來源。條文整理自其 MIT 版本，授權見 [licenses/](licenses/lieflat-less-ai-tone.txt)；2026-10-27 起的 V2 改用 CC BY-NC 4.0，本專案只引用其複測結論。
