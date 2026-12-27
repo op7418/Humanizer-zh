@@ -91,6 +91,22 @@ class RepositoryTest(unittest.TestCase):
                 path = (ROOT / doc).parent / target.split("#")[0]
                 self.assertTrue(path.exists(), f"{doc}: broken link {target}")
 
+    def test_rules_match_their_examples(self):
+        """Rule numbers stay sequential, and only withdrawn rules lack examples."""
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        patterns = (ROOT / "references/patterns.md").read_text(encoding="utf-8")
+        # Workflow steps are also numbered, so only read the pattern sections.
+        rules = re.findall(r"^(\d+)\. \*\*(.*)", skill.split("\n### A. ")[1], re.M)
+        numbers = [int(number) for number, _ in rules]
+        # Markdown renumbers a list with gaps, which would break "第 N 条" references.
+        self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
+        active = {int(number) for number, text in rules if not text.startswith("（已撤回）")}
+        examples = {int(n) for n in re.findall(r"^### (\d+)\. ", patterns, re.M)}
+        self.assertEqual(active, examples)
+        for doc in ["README.md", "README.zh-TW.md"]:
+            text = (ROOT / doc).read_text(encoding="utf-8")
+            self.assertRegex(text, rf"{len(active)} (个检查点|項檢查)", doc)
+
     def test_cases_are_well_formed(self):
         import json
         cases = json.loads((ROOT / "tests/fixtures/cases.json").read_text(encoding="utf-8"))
