@@ -105,10 +105,12 @@ class RepositoryTest(unittest.TestCase):
             r"^### (\d+)\. [^\n]*\n(.*?)(?=^#{2,3} |\Z)", patterns, re.M | re.S)}
         self.assertEqual(active, set(sections))
         for number, body in sections.items():
-            for label in ["改写前", "改写后", "保留"]:
-                # A label followed directly by another label or nothing has no example.
-                self.assertRegex(body, rf"\*\*{label}[^*\n]*\*\*\s*(?!\*\*)\S",
-                                 f"rule {number}: no {label} example")
+            # The example must share the label's paragraph, so later prose never counts.
+            examples = re.findall(r"^\*\*(改写前|改写后|保留)[^*\n]*\*\*(.*)$", body, re.M)
+            self.assertEqual({"改写前", "改写后", "保留"}, {label for label, _ in examples},
+                             f"rule {number}: missing example")
+            for label, text in examples:
+                self.assertTrue(text.strip(), f"rule {number}: empty {label} example")
         for doc in ["README.md", "README.zh-TW.md"]:
             text = (ROOT / doc).read_text(encoding="utf-8")
             self.assertRegex(text, rf"{len(active)} (个检查点|項檢查)", doc)

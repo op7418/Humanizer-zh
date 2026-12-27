@@ -429,7 +429,7 @@
 
 ## H. 写给谁看
 
-本组参考 [blader/humanizer v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md)（MIT License，Copyright (c) 2025 Siqi Chen）的第 26 条，条件与示例按中文重写。
+本组参考 [blader/humanizer v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md)（MIT License，Copyright (c) 2025 Siqi Chen，许可全文见 [licenses/blader-humanizer.txt](../licenses/blader-humanizer.txt)）的第 26 条，条件与示例按中文重写。
 
 ### 40. 重复读者已知的背景
 
@@ -439,6 +439,6 @@
 
 **改写前：** 如你所说，报价超过八万需要重新审批。我已经核对了供应商发来的报价单。总价是 83,500 元，其中运费 4,000 元还可以谈。所以这次超了，需要重新审批。
 
-**改写后：** 超了，需要重新审批。供应商报价单的总价是 83,500 元，其中运费 4,000 元还可以谈。
+**改写后：** 超了，需要重新审批。我核对了供应商发来的报价单，总价是 83,500 元，其中运费 4,000 元还可以谈。
 
 **保留：** 对方要的依据、可能改变决定的事实（运费还可以谈）和下一步；看不出读者知道多少时的背景；写给新读者的文章、说明和公告。

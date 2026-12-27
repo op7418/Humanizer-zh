@@ -223,7 +223,7 @@ ln -s ~/.agents/skills/humanizer-zh ~/.hermes/skills/humanizer-zh
 
 ## 来源与许可
 
-- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原项目及 A–E 分类、声音校准、文件模式的来源。另选用 [v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md) 的五项规则，不采用其“可补充原文没有的事实”。
+- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原项目及 A–E 分类、声音校准、文件模式的来源。另选用 [v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md) 的五项规则，不采用其“可补充原文没有的事实”；许可见 [licenses/](licenses/blader-humanizer.txt)。
 - [Humanizer-zh PR #39](https://github.com/op7418/Humanizer-zh/pull/39)：本次修订的结构基础与中文检查点来源。
 - [Humanizer-zh PR #34](https://github.com/op7418/Humanizer-zh/pull/34)：示例保真修复的对照参考。本修订没有直接合并该分支。
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)：简洁表达与编辑检查的参考来源。

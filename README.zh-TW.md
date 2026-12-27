@@ -213,7 +213,7 @@ python3 tests/check_zh_tw.py 改寫後的檔案.md
 
 ## 來源與授權
 
-- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原始專案，以及 A–E 分類、聲音校準、檔案模式的來源。另選用 [v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md) 的五項規則，不採用其「可補充原文沒有的事實」。
+- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原始專案，以及 A–E 分類、聲音校準、檔案模式的來源。另選用 [v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md) 的五項規則，不採用其「可補充原文沒有的事實」；授權見 [licenses/](licenses/blader-humanizer.txt)。
 - [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)：本專案的上游中文版本，包含 [PR #39](https://github.com/op7418/Humanizer-zh/pull/39) 的結構與中文檢查項目。
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)：簡潔表達與編修檢查的參考來源。
 - [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone)：G 組檢查、「實測不構成修改理由」與倍數資料的來源。條文整理自其 MIT 版本，授權見 [licenses/](licenses/lieflat-less-ai-tone.txt)；2026-10-27 起的 V2 改用 CC BY-NC 4.0，本專案只引用其複測結論。
