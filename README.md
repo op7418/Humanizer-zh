@@ -202,7 +202,7 @@ ln -s ~/.agents/skills/humanizer-zh ~/.hermes/skills/humanizer-zh
 
 ## 模式目录
 
-共 37 个检查点：1–31 沿用 PR #39 的 A–F 分类；32–39 为 G 组（34、36 已撤回，只保留编号），来自 [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 的语料实测（629 篇、约 283 万字，五个模型对照人类写作），并按其 270 对同题文章的配对复测修正。这是编辑问题清单，不是作者身份检测标准。
+共 38 个检查点：1–31 沿用 PR #39 的 A–F 分类；32–39 为 G 组（34、36 已撤回，只保留编号），来自 [lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) 的语料实测（629 篇、约 283 万字，五个模型对照人类写作），并按其 270 对同题文章的配对复测修正；40 为 H 组，参考 blader/humanizer v5.0.2。这是编辑问题清单，不是作者身份检测标准。
 
 | 分类 | 检查点 |
 |---|---|
@@ -213,6 +213,7 @@ ln -s ~/.agents/skills/humanizer-zh ~/.hermes/skills/humanizer-zh
 | E：聊天与草稿残留（22–25） | 客服腔、重复免责与猜测填充、首句复读标题、编辑过程残留 |
 | F：中文补充检查（26–31） | 长定语、“进行＋动词”、被字句堆叠、四字词排比、万能背景、套话收尾 |
 | G：语料实测特征（32–39） | 段首零回指评论、提示语冒号、拟人化喻体、顿号罗列、相邻句同构、三种译文句式 |
+| H：写给谁看（40） | 回复中重复读者已知的背景 |
 
 同一份实测也显示，比喻、正文问句、句内排比、正文里的“首先……其次”、小标题编号等在人类文本中同样常见甚至更多。`SKILL.md` 把它们列为“实测不构成修改理由”，避免越改越不像人写的。
 
@@ -220,11 +221,11 @@ ln -s ~/.agents/skills/humanizer-zh ~/.hermes/skills/humanizer-zh
 
 ## 验证
 
-[测试说明](tests/README.md)包含 33 个短文本案例（其中 7 个为繁体、8 个针对 G 组）、一个 Markdown 文件样例、结构检查脚本和台湾繁体用语检查脚本。本次更新还做了旧版与修订版的长文对照，检查数字、条件、归因、作者态度和文件结构。单次、有限样例不能代表所有模型和文体；不能用字数下降或模型自评分证明效果。
+[测试说明](tests/README.md)包含 39 个短文本案例（其中 7 个为繁体、8 个针对 G 组、6 个针对 blader v5 规则）、一个 Markdown 文件样例、结构检查脚本和台湾繁体用语检查脚本。本次更新还做了旧版与修订版的长文对照，检查数字、条件、归因、作者态度和文件结构。单次、有限样例不能代表所有模型和文体；不能用字数下降或模型自评分证明效果。
 
 ## 来源与许可
 
-- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原项目及 A–E 分类、声音校准、文件模式的来源。
+- [blader/humanizer v3.0.0](https://github.com/blader/humanizer/blob/v3.0.0/SKILL.md)：原项目及 A–E 分类、声音校准、文件模式的来源。另选用 [v5.0.2](https://github.com/blader/humanizer/blob/v5.0.2/SKILL.md) 的五项规则，不采用其“可补充原文没有的事实”；许可见 [licenses/](licenses/blader-humanizer.txt)。
 - [Humanizer-zh PR #39](https://github.com/op7418/Humanizer-zh/pull/39)：本次修订的结构基础与中文检查点来源。
 - [Humanizer-zh PR #34](https://github.com/op7418/Humanizer-zh/pull/34)：示例保真修复的对照参考。本修订没有直接合并该分支。
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)：简洁表达与编辑检查的参考来源。

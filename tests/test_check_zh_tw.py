@@ -101,8 +101,16 @@ class RepositoryTest(unittest.TestCase):
         # Markdown renumbers a list with gaps, which would break "第 N 条" references.
         self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
         active = {int(number) for number, text in rules if not text.startswith("（已撤回）")}
-        examples = {int(n) for n in re.findall(r"^### (\d+)\. ", patterns, re.M)}
-        self.assertEqual(active, examples)
+        sections = {int(number): body for number, body in re.findall(
+            r"^### (\d+)\. [^\n]*\n(.*?)(?=^#{2,3} |\Z)", patterns, re.M | re.S)}
+        self.assertEqual(active, set(sections))
+        for number, body in sections.items():
+            # The example must share the label's paragraph, so later prose never counts.
+            examples = re.findall(r"^\*\*(改写前|改写后|保留)[^*\n]*\*\*(.*)$", body, re.M)
+            self.assertEqual({"改写前", "改写后", "保留"}, {label for label, _ in examples},
+                             f"rule {number}: missing example")
+            for label, text in examples:
+                self.assertTrue(text.strip(), f"rule {number}: empty {label} example")
         for doc in ["README.md", "README.zh-TW.md"]:
             text = (ROOT / doc).read_text(encoding="utf-8")
             self.assertRegex(text, rf"{len(active)} (个检查点|項檢查)", doc)
