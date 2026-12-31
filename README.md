@@ -136,6 +136,9 @@ git clone https://github.com/op7418/Humanizer-zh.git ~/.claude/skills/humanizer-
 - [Humanizer-zh PR #39](https://github.com/op7418/Humanizer-zh/pull/39)：本次修订的结构基础与中文检查点来源。
 - [Humanizer-zh PR #34](https://github.com/op7418/Humanizer-zh/pull/34)：示例保真修复的对照参考。本修订没有直接合并该分支。
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)：简洁表达与编辑检查的参考来源。
+- [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)：短段多余小标题与列表格式清理的参考来源（MIT）。
+- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)：内联标题列表（Inline-header lists）与名词短语清单检查的参考来源（MIT）。
+- [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)：中文“伪清单”与名词堆叠小标题边界的参考来源（MIT）。
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)：原项目的观察来源。
 
 遵循仓库中的 [MIT License](LICENSE)。
