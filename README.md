@@ -136,6 +136,11 @@ git clone https://github.com/op7418/Humanizer-zh.git ~/.claude/skills/humanizer-
 - [Humanizer-zh PR #39](https://github.com/op7418/Humanizer-zh/pull/39)：本次修订的结构基础与中文检查点来源。
 - [Humanizer-zh PR #34](https://github.com/op7418/Humanizer-zh/pull/34)：示例保真修复的对照参考。本修订没有直接合并该分支。
 - [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)：简洁表达与编辑检查的参考来源。
+- [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)：句中粗体强调、短段多余小标题与列表格式清理的参考来源（MIT）。
+- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)：粗体过度使用（Bold overuse）、内联标题列表与文体排版边界的参考来源（MIT）。
+- [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)：中文“伪清单”与名词堆叠小标题边界的参考来源（MIT）。
+- [Raymondhou0917/speak-human-tw](https://github.com/Raymondhou0917/speak-human-tw)：句中粗体密度与纯文本去粗体的参考来源（MIT）。
+- [Hyacehila/humanizer-zh-next](https://github.com/Hyacehila/humanizer-zh-next)：粗体过度使用及中英数字空格按文档规范处理的参考来源（MIT）。
 - [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)：原项目的观察来源。
 
 遵循仓库中的 [MIT License](LICENSE)。
